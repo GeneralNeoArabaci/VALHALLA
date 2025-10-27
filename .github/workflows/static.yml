@@ -1,0 +1,148 @@
+# Simple workflow for deploying static content to GitHub Pages
+name: Deploy static content to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+git add .
+git commit -m "🎯 Headshot: agregada sección tácticas"
+git push origin main
+1. Mantienes `main` como versión estable
+2. Por cada nueva feature → nueva rama:
+   `feature/tacticas-headshot`
+   `fix/mejora-rendimiento`
+3. Abres Pull Request para revisión
+4. *GeneralNeoArabaci* aprueba/rechaza
+5. Merge a `main` = producción
+git checkout -b feature/nueva-seccion
+# Desarrollas...
+git add .
+git commit -m "💥 Bomba: nueva sección tácticas avanzadas"
+git push origin feature/nueva-seccion
+# Luego abres PR en GitHub
+1. Tus archivos en `main` → despliegue automático
+2. Usas GitHub Actions para:
+   - Validar código
+   - Hacer build automático
+   - Desplegar a GitHub Pages
+3. Rama `develop` para testing
+4. Tags versionados: `v1.0.0`, `v1.1.0`
+🎮 JUGADORES / ROLES EN OPERACIÓN 7 LATAM
+
+---
+
+🔫 1. FRANCOTIRADORES (SNIPERS)
+
+· Estilo: Paciencia + Precisión
+· Frase: "Un disparo, un muerto"
+· Arma emblemática: SR-25, M40A5
+· Mapas favoritos: Eagle Eye, Blazing Temple
+
+💥 2. ASALTOS (ASSAULT)
+
+· Estilo: Fuego + Movimiento
+· Frase: "Fuego supresor, avance constante"
+· Arma emblemática: M4A1, AK-47
+· Mapas favoritos: Sand Storm, Downtown
+
+🧨 3. EXPLOSIVOS (DEMOLITION)
+
+· Estilo: Caos controlado
+· Frase: "Si no puedes dispararlo, hazlo volar"
+· Arma emblemática: Lanzagranadas, Shotguns
+· Mapas favoritos: Kill Creek, Power Plant
+
+🏃 4. FURGONETAS (RUSHERS)
+
+· Estilo: Velocidad + Agresividad
+· Frase: "La mejor defensa es un buen ataque"
+· Arma emblemática: MP5, P90
+· Mapas favoritos: Blazing Temple, Sand Storm
+
+🛡️ 5. SOPORTES (SUPPORT)
+
+· Estilo: Estrategia + Equipo
+· Frase: "Yo cubro, tú avanzas"
+· Arma emblemática: LMG, Escudos
+· Mapas favoritos: Downtown, Kill Creek
+
+---
+
+👁️ ESTILOS DE JUEGO ICÓNICOS:
+
+"EL FANTASMA"
+
+· Solo usa cuchillo
+· Domina los flanqueos silenciosos
+· Nunca se ve venir
+
+"EL PRECISO"
+
+· 85% de precisión en headshots
+· Prefiere rifles semi-automáticos
+· Controla el ritmo del juego
+
+"EL TANQUE"
+
+· Usa escudo y shotgun
+· Avanza sin miedo
+· Ideal para modos como "Diamond"
+
+"EL TÉCNICO"
+
+· Usa todas las granadas tácticas
+· Domina los rebotes de granada
+· Controla el mapa con explosivos
+
+---
+
+🏆 LEYENDAS LATAM KNOWN:
+
+· "HeadshotMachine" → 95% de bajas son headshots
+· "BombExpert" → Domina ángulos de lanzagranadas
+· "SilentHunter" → Mata sin hacer ruido
+· "TeamLeader" → Gana partidas solo con comandos tácticos
+
+---
+
+¿En qué categoría te ubicas tú?
+¿Francotirador, asalto, explosivo, furgoneta o soporte?
+
+¡Sigue practicando! Cada rol es crucial en el campo de batalla. 🎯
